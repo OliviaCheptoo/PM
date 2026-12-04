@@ -1,22 +1,46 @@
 Option Explicit
 
 Sub ExtractAndCleanModelNumbers()
+    Const SHEET_NAME As String = "ST"
+
     Dim ws As Worksheet
+    Dim existing As Object
     Dim lastRow As Long, i As Long, cleanedCount As Long
-    Dim extracted As String, cleaned As String
+    Dim extracted As String, cleaned As String, header As String
+    Dim firstRun As Boolean
 
     Set ws = ActiveSheet
+    ' A sheet already named ST has been processed, so row 2 is not deleted again
+    firstRun = (StrComp(ws.Name, SHEET_NAME, vbTextCompare) <> 0)
     lastRow = ws.Cells(ws.Rows.Count, 1).End(xlUp).Row
 
-    If lastRow < 2 Then
+    If lastRow < IIf(firstRun, 3, 2) Then
         MsgBox "No data found in column A.", vbExclamation
         Exit Sub
     End If
 
-    If CStr(ws.Cells(1, 2).Value) <> "Model Number" Then
-        ws.Columns(2).Insert Shift:=xlToRight, CopyOrigin:=xlFormatFromLeftOrAbove
-        ws.Cells(1, 2).Value = "Model Number"
+    If firstRun Then
+        ' Stop before changing anything if another sheet is already called ST
+        On Error Resume Next
+        Set existing = ws.Parent.Sheets(SHEET_NAME)
+        On Error GoTo 0
+
+        If Not existing Is Nothing Then
+            MsgBox "A sheet named " & SHEET_NAME & " already exists.", vbExclamation
+            Exit Sub
+        End If
+
+        ws.Rows(2).Delete
+        ws.Name = SHEET_NAME
+        lastRow = lastRow - 1
     End If
+
+    ' Add the MODEL column, or just rename it if the old header is there
+    header = UCase$(Trim$(CStr(ws.Cells(1, 2).Value)))
+    If header <> "MODEL" And header <> "MODEL NUMBER" Then
+        ws.Columns(2).Insert Shift:=xlToRight, CopyOrigin:=xlFormatFromLeftOrAbove
+    End If
+    ws.Cells(1, 2).Value = "MODEL"
 
     For i = 2 To lastRow
         extracted = ExtractModelNumber(CStr(ws.Cells(i, 1).Value))
