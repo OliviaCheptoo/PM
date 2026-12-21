@@ -21,7 +21,6 @@ Sub UpdateSalesAndStocks()
     Dim srcCell As Range
     Dim dstCell As Range
     
-    ' CHANGED: 0 To 5  ->  0 To 7  (8 column pairs instead of 6)
     Dim colMap(0 To 7, 0 To 1) As Long
     
     Dim modelArr As Variant
@@ -76,7 +75,6 @@ Sub UpdateSalesAndStocks()
     Const COL_UNSHIPPED_NEW As String = "CR"
     Const COL_UNSHIPPED_WORK As String = "BL"
     
-    ' NEW: two additional columns
     Const COL_ISL_NEW As String = "CS"
     Const COL_ISL_WORK As String = "LU"
     
@@ -129,13 +127,13 @@ Sub UpdateSalesAndStocks()
     colMap(5, 0) = ColLetterToNum(COL_UNSHIPPED_NEW)
     colMap(5, 1) = ColLetterToNum(COL_UNSHIPPED_WORK)
     
-    ' NEW: CS -> LU
-    colMap(6, 0) = ColLetterToNum(COL_EXTRA1_NEW)
-    colMap(6, 1) = ColLetterToNum(COL_EXTRA1_WORK)
+    ' ISL: CS -> LU
+    colMap(6, 0) = ColLetterToNum(COL_ISL_NEW)
+    colMap(6, 1) = ColLetterToNum(COL_ISL_WORK)
     
-    ' NEW: CT -> LV
-    colMap(7, 0) = ColLetterToNum(COL_EXTRA2_NEW)
-    colMap(7, 1) = ColLetterToNum(COL_EXTRA2_WORK)
+    ' BONDGIT: CT -> LV
+    colMap(7, 0) = ColLetterToNum(COL_BONDGIT_NEW)
+    colMap(7, 1) = ColLetterToNum(COL_BONDGIT_WORK)
 
 
     ' ----------------------------------------------------------------
@@ -322,25 +320,4 @@ End Sub
 '
 ' Example:
 '   "A"  -> 1
-'   "E"  -> 5
-'   "BV" -> 74
-'   "CR" -> 96
-' ====================================================================
-
-Function ColLetterToNum(ByVal colLetter As String) As Long
-
-    Dim i As Long
-    Dim c As Long
-    
-    ColLetterToNum = 0
-    
-    
-    For i = 1 To Len(colLetter)
-        
-        c = Asc(UCase(Mid(colLetter, i, 1))) - 64
-        
-        ColLetterToNum = ColLetterToNum * 26 + c
-        
-    Next i
-
-End Function
+'   "E"  ->
