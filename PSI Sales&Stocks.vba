@@ -320,4 +320,25 @@ End Sub
 '
 ' Example:
 '   "A"  -> 1
-'   "E"  ->
+'   "E"  -> 5
+'   "BV" -> 74
+'   "CR" -> 96
+' ====================================================================
+
+Function ColLetterToNum(ByVal colLetter As String) As Long
+
+    Dim i As Long
+    Dim c As Long
+    
+    ColLetterToNum = 0
+    
+    
+    For i = 1 To Len(colLetter)
+        
+        c = Asc(UCase(Mid(colLetter, i, 1))) - 64
+        
+        ColLetterToNum = ColLetterToNum * 26 + c
+        
+    Next i
+
+End Function
