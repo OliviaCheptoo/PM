@@ -21,7 +21,8 @@ Sub UpdateSalesAndStocks()
     Dim srcCell As Range
     Dim dstCell As Range
     
-    Dim colMap(0 To 5, 0 To 1) As Long
+    ' CHANGED: 0 To 5  ->  0 To 7  (8 column pairs instead of 6)
+    Dim colMap(0 To 7, 0 To 1) As Long
     
     Dim modelArr As Variant
     Dim codeDict As Object
@@ -75,6 +76,13 @@ Sub UpdateSalesAndStocks()
     Const COL_UNSHIPPED_NEW As String = "CR"
     Const COL_UNSHIPPED_WORK As String = "BL"
     
+    ' NEW: two additional columns
+    Const COL_ISL_NEW As String = "CS"
+    Const COL_ISL_WORK As String = "LU"
+    
+    Const COL_BONDGIT_NEW As String = "CT"
+    Const COL_BONDGIT_WORK As String = "LV"
+    
     ' ================================================================
     '                    END MONTHLY SETTINGS
     ' ================================================================
@@ -120,6 +128,14 @@ Sub UpdateSalesAndStocks()
     
     colMap(5, 0) = ColLetterToNum(COL_UNSHIPPED_NEW)
     colMap(5, 1) = ColLetterToNum(COL_UNSHIPPED_WORK)
+    
+    ' NEW: CS -> LU
+    colMap(6, 0) = ColLetterToNum(COL_EXTRA1_NEW)
+    colMap(6, 1) = ColLetterToNum(COL_EXTRA1_WORK)
+    
+    ' NEW: CT -> LV
+    colMap(7, 0) = ColLetterToNum(COL_EXTRA2_NEW)
+    colMap(7, 1) = ColLetterToNum(COL_EXTRA2_WORK)
 
 
     ' ----------------------------------------------------------------
@@ -328,5 +344,3 @@ Function ColLetterToNum(ByVal colLetter As String) As Long
     Next i
 
 End Function
-
-
